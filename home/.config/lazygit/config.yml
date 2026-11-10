@@ -3,4 +3,7 @@ gui:
 
 git:
   diffRenderers:
-    - command: delta --dark --paging=never
+    - name: inline
+      command: delta --dark --paging=never
+    - name: side-by-side
+      command: delta --dark --paging=never --side-by-side
