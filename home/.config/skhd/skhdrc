@@ -13,7 +13,7 @@
 
 # Application shortcuts
 app_launch < c    : /usr/bin/open -a "ChatGPT"
-app_launch < j    : /usr/bin/open -a "Ghostty"
+app_launch < j    : /usr/bin/open -a "Rex Beta"
 app_launch < k    : /usr/bin/open -a "Google Chrome"
 app_launch < l    : /usr/bin/open -a "Brave Browser"
 app_launch < 0x29 : /usr/bin/open -a "Visual Studio Code"
