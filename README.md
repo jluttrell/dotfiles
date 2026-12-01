@@ -35,9 +35,9 @@ Removing a Homebrew declaration does not uninstall the package. For casks, also 
 
 ### Rex beta
 
-While Rex is in beta, install the macOS app manually from [Superlogical's installation page](https://www.superlogical.com/rex/docs/installation). Request an invite if needed, then sign in with Discord to download it. Place `Rex Beta.app` in `/Applications` and open it once before using the Caps Lock + `J` shortcut.
+While Rex is in beta, install the macOS app manually. Request an invite if needed, then sign in with Discord to download it. Place `Rex.app` in `/Applications` and open it once before using the Caps Lock + `J` shortcut. [Superlogical's installation page](https://www.superlogical.com/rex/docs/installation)
 
-After Rex's official release, move installation into `homebrew.casks` in `configuration.nix` and update the shortcut for the released app's name.
+After Rex's official release, move installation into `homebrew.casks` in `configuration.nix`.
 
 ### Application shortcuts
 
@@ -67,7 +67,7 @@ sudo launchctl kickstart -k system/com.jackielii.skhd.grabber
 /Applications/skhd.app/Contents/MacOS/skhd --restart-service
 ```
 
-Hold Caps Lock and press `J` to test opening Rex Beta.
+Hold Caps Lock and press `J` to test opening Rex.
 
 If shortcuts fail, run `skhd --status` from a normal terminal. If the driver application or HID daemon is missing, run `/Applications/skhd.app/Contents/MacOS/skhd --install-dext`, then repeat activation and service restarts. Use `skhd --grabber-status` for detailed diagnostics.
 
