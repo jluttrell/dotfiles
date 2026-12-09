@@ -2,6 +2,30 @@
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
+
+  # Use the upstream release until the pinned Nixpkgs channel ships 0.13.
+  neovimRelease = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
+    pname = "neovim";
+    version = "0.13.0";
+
+    src = pkgs.fetchurl {
+      url = "https://github.com/neovim/neovim/releases/download/v${finalAttrs.version}/nvim-macos-${pkgs.stdenv.hostPlatform.darwinArch}.tar.gz";
+      hash = {
+        arm64 = "sha256-5zcMUw0JPw4wkftJoCUfVBv6LcrcCfOazHhSHg8BHEc=";
+        x86_64 = "sha256-N2LpJnZZUU/TYfO+11S+R6wotBbE+oMJjIj/Kihu7nk=";
+      }.${pkgs.stdenv.hostPlatform.darwinArch};
+    };
+
+    dontBuild = true;
+    dontFixup = true; # Preserve the upstream macOS binaries.
+    installPhase = ''
+      runHook preInstall
+      mkdir -p "$out"
+      cp -R bin lib share "$out/"
+      runHook postInstall
+    '';
+    meta.mainProgram = "nvim";
+  });
 in
 
 {
@@ -14,7 +38,7 @@ in
     fd        # fast find
     jq        # json on the command line
     delta
-    neovim
+    neovimRelease
     tree-sitter
     fnm
     openspec.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -58,6 +82,7 @@ in
       lg = "lazygit";
       cc = "claude --dangerously-skip-permissions";
       co = "codex --approve-for-me";
+      oc = "opencode";
     };
   };
 
