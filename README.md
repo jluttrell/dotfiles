@@ -33,12 +33,6 @@ Removing a Homebrew declaration does not uninstall the package. For casks, also 
 
 ## Manual setup and exceptions
 
-### Rex beta
-
-While Rex is in beta, install the macOS app manually. Request an invite if needed, then sign in with Discord to download it. Place `Rex.app` in `/Applications` and open it once before using the Caps Lock + `J` shortcut. [Superlogical's installation page](https://www.superlogical.com/rex/docs/installation)
-
-After Rex's official release, move installation into `homebrew.casks` in `configuration.nix`.
-
 ### Application shortcuts
 
 The Caps Lock shortcut layer needs one-time service registration and macOS permissions. Start skhd and approve the administrator prompt:
@@ -80,6 +74,10 @@ After editing `home/.config/rectangle/RectangleConfig.json`, run `./rebuild.sh`,
 ### Neovim
 
 Let plugins finish installing on first launch, then run `:LazyHealth`.
+
+## Terminal shortcuts
+
+Run `oc` in Zsh to launch OpenCode in the terminal.
 
 ## Attribution and license
 
