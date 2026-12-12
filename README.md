@@ -63,6 +63,14 @@ sudo launchctl kickstart -k system/com.jackielii.skhd.grabber
 
 Hold Caps Lock and press `J` to test opening Rex.
 
+After Homebrew upgrades `skhd-zig`, run `/Applications/skhd.app/Contents/MacOS/skhd --start-service`. If the service is enabled but stuck waiting for respawn, refresh the LaunchAgent registration. An ordinary restart preserves the stale registration.
+
+```sh
+/Applications/skhd.app/Contents/MacOS/skhd --uninstall-service
+/Applications/skhd.app/Contents/MacOS/skhd --start-service
+/Applications/skhd.app/Contents/MacOS/skhd --status
+```
+
 If shortcuts fail, run `skhd --status` from a normal terminal. If the driver application or HID daemon is missing, run `/Applications/skhd.app/Contents/MacOS/skhd --install-dext`, then repeat activation and service restarts. Use `skhd --grabber-status` for detailed diagnostics.
 
 ### Rectangle
