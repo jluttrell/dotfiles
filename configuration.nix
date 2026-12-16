@@ -53,6 +53,7 @@
       "awscli"
       "gh"
       "git"
+      "git-lfs"
       "herdr"
       "just"
       "lazygit"

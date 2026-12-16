@@ -104,6 +104,11 @@ in
   };
 
   # Edit-in-place: the real files stay in my repo, home directory links point at them.
+  # Keep the rest of ~/.config/git private for per-directory identities.
+  home.file.".config/git/config".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/git/config";
+  home.file.".config/git/ignore".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/git/ignore";
   home.file."Library/Application Support/lazygit/config.yml".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/lazygit/config.yml";
   home.file.".config/ghostty".source =

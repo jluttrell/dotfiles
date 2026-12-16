@@ -1,0 +1,12 @@
+# Copy to ~/.gitconfig and adjust the paths to match your checkouts.
+# The trailing slash includes all repositories under each directory.
+[includeIf "gitdir:~/repos/personal/"]
+    path = ~/.config/git/identities/personal
+
+[includeIf "gitdir:~/repos/work/"]
+    path = ~/.config/git/identities/work
+
+# Example contents of ~/.config/git/identities/personal:
+# [user]
+#     name = Alex Example
+#     email = alex@example.com

@@ -33,6 +33,21 @@ Removing a Homebrew declaration does not uninstall the package. For casks, also 
 
 ## Manual setup and exceptions
 
+### Git identities
+
+On a fresh Mac, copy [the example](home/.config/git/gitconfig.example) to `~/.gitconfig`
+and adjust the directory rules. Create the referenced files under
+`~/.config/git/identities/`, each with its own `user.name` and `user.email`.
+Keep these files private. If you already have a `~/.gitconfig`, merge the rules
+and remove any unconditional name and email.
+
+Keep `~/.gitconfig` in place so `git config --global` writes there. To see the
+shared settings in `~/.config/git/config` and the matching private rules together,
+run `git config list --show-origin` inside a checkout without `--global`.
+
+Commits require a matching identity or a repository-specific override. Verify
+the result with `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT`.
+
 ### Application shortcuts
 
 The Caps Lock shortcut layer needs one-time service registration and macOS permissions. Start skhd and approve the administrator prompt:
