@@ -114,11 +114,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1786634539,
-        "narHash": "sha256-4Sc0MUZu7pP/Pi189Kg6lsXtU5ZXEab5c1d/vkvnYrM=",
+        "lastModified": 1797109268,
+        "narHash": "sha256-49CxxtsfSjxFrMl/9nCf4aXH/5I7PgTX8/2odLGDKmE=",
         "owner": "Fission-AI",
         "repo": "OpenSpec",
-        "rev": "2826b8889e5223a9a8095d4428b60b56597e1020",
+        "rev": "288182470c89874d098609396b98ce129ff4d4ab",
         "type": "github"
       },
       "original": {

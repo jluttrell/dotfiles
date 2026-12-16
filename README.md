@@ -83,6 +83,8 @@ After editing `home/.config/rectangle/RectangleConfig.json`, run `./rebuild.sh`,
 
 Let plugins finish installing on first launch, then run `:LazyHealth`.
 
+In a mise-managed Go project, run `mise install` once. Zsh activates the project toolchain when you enter the directory, so you can launch `nvim` directly.
+
 ## Terminal shortcuts
 
 Run `oc` in Zsh to launch OpenCode in the terminal.

@@ -45,7 +45,7 @@ in
     treehouse.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
   fonts.fontconfig.enable = true;
-  home.sessionPath = [ "$HOME/go/bin" ];
+  home.sessionPath = [ "$HOME/go/bin" "$HOME/.cargo/bin" ];
   home.sessionVariables = {
     EDITOR = "nvim";
   };
@@ -71,7 +71,11 @@ in
       eval "$(lazygit completion zsh)"
 
       # Nixpkgs ships fnm's completion; this hook manages Node version switching.
-      eval "$(${pkgs.fnm}/bin/fnm env --use-on-cd --shell zsh)"
+      eval "$(${pkgs.fnm}/bin/fnm env --use-on-cd --version-file-strategy recursive --shell zsh)"
+
+      # Use project tools directly and fall back to fnm and rustup outside projects.
+      export MISE_ACTIVATE_SHIMS=false
+      eval "$(mise activate zsh)"
     '';
     shellAliases = {
       ".." = "cd ..";
